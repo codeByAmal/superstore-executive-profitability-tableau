@@ -3,7 +3,8 @@
 ## Project Overview
 An end-to-end exploratory and diagnostic business intelligence dashboard built in **Tableau Public** using the **Sample - Superstore** dataset (`Orders` table). This project investigates why high-revenue product lines and specific geographic regions suffer from negative profitability, pinpointing heavy discounting as the primary root cause and outlining concrete strategic remedies.
 
-🔗 **[Explore the Live Interactive Dashboard on Tableau Public](https://tableau.com)**
+🔗 **[Explore the Live Interactive Dashboard on Tableau Public]([https://tableau.com](https://public.tableau.com/app/profile/amal.aravind/viz/Superstore_Profitability_Dashboard_17974039528730/Dashboard1
+))**
 
 ---
 
