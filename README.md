@@ -1,10 +1,9 @@
 # Superstore Executive Profitability Report (Tableau)
 
 ## Project Overview
-An end-to-end exploratory and diagnostic business intelligence dashboard built in **Tableau Public** using the **Sample - Superstore** dataset (`Orders` table). This project investigates why high-revenue product lines and specific geographic regions suffer from negative profitability, pinpointing heavy discounting as the primary root cause and outlining concrete strategic remedies.
+An end-to-end exploratory and diagnostic business intelligence dashboard built in **Tableau Public** using the **Sample - Superstore** dataset (`Orders` table, US orders). This project investigates why high-revenue product lines and specific geographic regions suffer from negative profitability, pinpointing heavy discounting as the primary root cause and outlining concrete strategic remedies.
 
-🔗 **[Explore the Live Interactive Dashboard on Tableau Public](https://public.tableau.com/app/profile/amal.aravind/viz/Superstore_Profitability_Dashboard_17974039528730/Dashboard1
-)**
+🔗 **[Explore the Live Interactive Dashboard on Tableau Public](https://public.tableau.com/app/profile/amal.aravind/viz/Superstore_Profitability_Dashboard_17974039528730/Dashboard1)**
 
 ---
 
@@ -15,25 +14,25 @@ An end-to-end exploratory and diagnostic business intelligence dashboard built i
 
 ## Key Business Findings
 1. **High Revenue Does Not Guarantee Profitability:**
-   * While **Phones** (~$330K) and **Chairs** (~\$328K) lead in both revenue and profit, **Tables** (~\$207K sales), **Bookcases** (~\$115K sales), and **Supplies** (~\$47K sales) generate net negative profit despite strong top-line sales volume.
+   * **Phones** (~\$330K) and **Chairs** (~\$328K) lead in revenue, but profit comes from elsewhere: **Copiers** (~\$55.6K), **Phones** (~\$44.5K) and **Accessories** (~\$41.9K) lead in profit, while Chairs earn only an 8.1% margin. **Tables** (~\$207K sales), **Bookcases** (~\$115K sales) and **Supplies** (~\$47K sales) generate net negative profit despite strong top-line volume.
 2. **Heavy Discounting Erodes Profit Margins:**
-   * The **Discount Impact** scatter plot demonstrates a strong negative correlation between average discount rates and `Profit Ratio`. Sub-categories with average discounts exceeding **20%** (such as *Tables*, *Bookcases*, and *Binders*) consistently fall into negative or near-zero margin territory.
+   * The **Discount Impact** scatter plot shows a negative correlation (r = -0.52) between average discount rates and `Profit Ratio`. Sub-categories with average discounts above **20%** (such as *Tables*, *Bookcases* and *Machines*) fall into negative or near-zero margin territory. *Binders* (37% average discount) stays profitable at about 15%, but well below the 18% sub-category average.
 3. **Regional Margin Disparities:**
-   * Geographic analysis reveals sharp profitability contrasts across US states—states with aggressive discounting policies (such as **Texas**, **Illinois**, **Ohio**, and **Pennsylvania**) show significant net losses, whereas states with controlled discounting (such as **California**, **New York**, and **Washington**) maintain healthy positive profit ratios.
+   * Geographic analysis reveals sharp profitability contrasts across US states. All ten loss-making states, including **Texas**, **Illinois**, **Ohio** and **Pennsylvania**, average discounts of roughly 28-39%, while states with controlled discounting (such as **California**, **New York** and **Washington**, at about 5-7%) maintain healthy positive profit ratios.
 4. **Seasonal Revenue vs. Profit Divergence:**
-   * Monthly trend analysis highlights recurring Q4 revenue spikes (November–December) driven by holiday promotions, where profit margins compress relative to sales volume due to heavy seasonal discounting.
+   * Monthly trend analysis shows recurring Q4 revenue spikes (September-December), with profit margins compressing relative to sales volume most clearly in Q4 2026 (about 9.8% margin versus about 14.6% in Q1-Q3 2026).
 
 ---
 
 ## Actionable Business Solutions
-1. **Enforce a 20% Discount Cap on Low-Margin Categories:**
-   * Require managerial approval for any discount exceeding **20%** on **Furniture** (*Tables*, *Bookcases*) and **Office Supplies** (*Binders*, *Supplies*), as discounts above this threshold consistently push unit economics below break-even.
+1. **Enforce a 20% Discount Cap:**
+   * Require managerial approval for any discount exceeding **20%**, starting with **Furniture** (*Tables*, *Bookcases*) and **Machines**, as discounts above this threshold consistently push unit economics below break-even. *Supplies* loses money at a low discount rate, so it needs a separate cost and list-price review.
 2. **Restructure Pricing & Bundling for Loss-Making Sub-Categories:**
    * Shift **Tables** and **Bookcases** away from standalone percentage markdowns toward **value-added product bundles** (e.g., bundling *Tables* with high-margin *Chairs* or *Technology* accessories) to protect overall order margins while maintaining volume.
 3. **Audit Regional Discount Policies in Underperforming States:**
-   * Conduct targeted pricing and freight cost reviews in **Texas**, **Illinois**, **Ohio**, and **Pennsylvania** to eliminate blanket regional promotions and align local discount ceilings with profitable benchmarks like **California** and **New York**.
+   * Conduct targeted pricing and freight cost reviews in **Texas**, **Illinois**, **Ohio** and **Pennsylvania** to eliminate blanket regional promotions and align local discount ceilings with profitable benchmarks like **California** and **New York**.
 4. **Optimize Q4 Promotional Strategy:**
-   * Replace across-the-board holiday discounting in November and December with **tiered volume incentives** (e.g., discounts triggered only above a minimum cart value) and prioritize promotional visibility for high-margin sub-categories (*Copiers*, *Phones*, *Accessories*).
+   * Replace across-the-board year-end discounting with **tiered volume incentives** (e.g., discounts triggered only above a minimum cart value) and prioritize promotional visibility for high-margin sub-categories (*Copiers*, *Accessories*, *Paper*).
 
 ---
 
@@ -43,8 +42,8 @@ An end-to-end exploratory and diagnostic business intelligence dashboard built i
 |---|---|---|
 | **Regional Map** | Filled Geographic Map | Displays state-level `Profit Ratio` using a zero-centered diverging color scale (`Orange-Blue Diverging`) with `Sales` in tooltips; acts as an interactive cross-filter for the entire dashboard. |
 | **Discount Impact** | Scatter Plot | Plots `AVG(Discount)` against `Profit Ratio` across all 17 `Sub-Category` items colored by `Category` to expose margin erosion from discounting. |
-| **Monthly Trend** | Shared-Axis Line Chart | Tracks continuous monthly `Sales` and `Profit` over time to evaluate seasonal growth and margin compression. |
-| **Revenue vs Profit** | Sorted Bar Chart | Ranks `Sub-Category` revenue descending while applying a 2-step zero-centered color split on `Profit` to immediately flag loss-making product lines. |
+| **Monthly Trend** | Dual-Axis Line Chart | Tracks continuous monthly `Sales` and `Profit` over time to evaluate seasonal growth and margin compression. |
+| **Revenue vs Profit** | Sorted Bar Chart | Ranks `Sub-Category` revenue descending while applying a zero-centered color split on `Profit` to immediately flag loss-making product lines. |
 
 ---
 
@@ -64,7 +63,7 @@ An end-to-end exploratory and diagnostic business intelligence dashboard built i
   ```
 
 * **Zero-Centered Diverging Scales:** Configured custom center points at `0` on diverging color palettes so break-even thresholds remain visually accurate instead of defaulting to dataset midpoints.
-* **Interactive Cross-Filtering:** Enabled **Use as Filter** on the `Regional Map` so clicking any state dynamically updates the scatter plot, monthly trend, and sub-category breakdown.
+* **Interactive Cross-Filtering:** Enabled **Use as Filter** on the `Regional Map` so clicking any state dynamically updates the scatter plot, monthly trend and sub-category breakdown.
 
 ---
 
@@ -84,7 +83,11 @@ Superstore-Executive-Profitability-Tableau/
 ---
 
 ## Dataset & How to Use
-1. **View Online:** Open the [Live Tableau Public Dashboard](https://public.tableau.com/app/profile/amal.aravind/viz/Superstore_Profitability_Dashboard_17974039528730/Dashboard1
-) directly in your browser.
+1. **View Online:** Open the [Live Tableau Public Dashboard](https://public.tableau.com/app/profile/amal.aravind/viz/Superstore_Profitability_Dashboard_17974039528730/Dashboard1) directly in your browser.
 2. **Interact:** Click any state on the **Regional Map** to filter all charts to that state's performance; click the selected state again to reset the view.
 3. **Explore Locally:** Download `Superstore_Profitability_Dashboard.twbx` (packaged workbook) or the raw Excel dataset (`data/sample_superstore.xlsx`) from this repository and open it in **Tableau Desktop** or **Tableau Public Desktop**.
+
+---
+
+## Related Project
+For a deeper, report-backed version of this analysis (SCR report, scenario modelling and a quantified discount policy), see [Meridian Profitability & Discount Audit](https://github.com/codeByAmal/meridian-profitability-discount-audit).
