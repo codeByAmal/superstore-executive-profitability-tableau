@@ -15,7 +15,7 @@ An end-to-end exploratory and diagnostic business intelligence dashboard built i
 
 ## Key Business Findings
 1. **High Revenue Does Not Guarantee Profitability:**
-   * While **Phones** (~\$330K) and **Chairs** (~\$328K) lead in both revenue and profit, **Tables** (~\$207K sales), **Bookcases** (~\$115K sales), and **Supplies** (~\$47K sales) generate net negative profit despite strong top-line sales volume.
+   * While **Phones** (~$330K) and **Chairs** (~\$328K) lead in both revenue and profit, **Tables** (~\$207K sales), **Bookcases** (~\$115K sales), and **Supplies** (~\$47K sales) generate net negative profit despite strong top-line sales volume.
 2. **Heavy Discounting Erodes Profit Margins:**
    * The **Discount Impact** scatter plot demonstrates a strong negative correlation between average discount rates and `Profit Ratio`. Sub-categories with average discounts exceeding **20%** (such as *Tables*, *Bookcases*, and *Binders*) consistently fall into negative or near-zero margin territory.
 3. **Regional Margin Disparities:**
